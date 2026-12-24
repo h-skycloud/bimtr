@@ -1,0 +1,186 @@
+{
+  "sema": "bimtr-kural-paketi/1",
+  "paket": {
+    "kimlik": "TR-EK5-T5.1",
+    "baslik": "EK-5 Tablo 5.1 — Zorunlu IFC sınıfları için kategori kodları",
+    "surum": "0.1.0",
+    "kapsam": "pilot",
+    "kapsam_notu": "Tablo 5.1'in 69 satırından 15 yapı elemanı/mahal sınıfı, mekânsal üç sınıf ve IfcSpatialZone. Kalan satırlar ve Tablo 5.2 henüz eklenmedi.",
+    "kaynak_belge": "RG-2026-33331-EK"
+  },
+  "genel_kurallar": [
+    {
+      "kimlik": "EK5-5.4",
+      "metin": "Tablo 5.1 ve Tablo 5.2'deki IFC sınıfları IFC 4.3 esas alınarak düzenlenmiştir.",
+      "kaynak": {
+        "madde": "5.4",
+        "sayfa": 29
+      }
+    },
+    {
+      "kimlik": "EK5-5.5.2",
+      "metin": "Kategori kodu, IFC sınıfının Türkçe karşılığını temsil eden üç karakterli alfabetik kısaltmadır.",
+      "kaynak": {
+        "madde": "5.5.2",
+        "sayfa": 29
+      }
+    },
+    {
+      "kimlik": "EK5-DISIPLIN-YOK",
+      "metin": "Tablo 5.1'de disiplin sütunu yoktur. Varlığın disiplini isimlendirmede EK-2 Tablo 2.2 kısaltmasıyla ayrıca verilir (madde 5.5.1); bir sınıfa sabit disiplin atanmaz.",
+      "kaynak": {
+        "madde": "5.5.1",
+        "tablo": "5.1",
+        "sayfa": 29
+      },
+      "tur": "kaynak_gozlemi"
+    }
+  ],
+  "kayitlar": [
+    {
+      "sira": 3,
+      "ifc": "IfcBeam",
+      "tr_ad": "Kiriş",
+      "kategori_kodu": "KRS",
+      "sayfa": 29
+    },
+    {
+      "sira": 7,
+      "ifc": "IfcBuilding",
+      "tr_ad": "Bina",
+      "kategori_kodu": "BNA",
+      "sayfa": 29
+    },
+    {
+      "sira": 8,
+      "ifc": "IfcBuildingStorey",
+      "tr_ad": "Bina Katı",
+      "kategori_kodu": "BNK",
+      "sayfa": 29
+    },
+    {
+      "sira": 16,
+      "ifc": "IfcColumn",
+      "tr_ad": "Kolon",
+      "kategori_kodu": "KLN",
+      "sayfa": 30
+    },
+    {
+      "sira": 20,
+      "ifc": "IfcCovering",
+      "tr_ad": "Kaplama",
+      "kategori_kodu": "KPL",
+      "sayfa": 30
+    },
+    {
+      "sira": 25,
+      "ifc": "IfcDoor",
+      "tr_ad": "Kapı",
+      "kategori_kodu": "KAP",
+      "sayfa": 30
+    },
+    {
+      "sira": 34,
+      "ifc": "IfcFooting",
+      "tr_ad": "Temel",
+      "kategori_kodu": "TML",
+      "sayfa": 30
+    },
+    {
+      "sira": 40,
+      "ifc": "IfcMember",
+      "tr_ad": "Eleman",
+      "kategori_kodu": "ELM",
+      "sayfa": 30
+    },
+    {
+      "sira": 44,
+      "ifc": "IfcPile",
+      "tr_ad": "Kazık",
+      "kategori_kodu": "KZK",
+      "sayfa": 30
+    },
+    {
+      "sira": 48,
+      "ifc": "IfcRailing",
+      "tr_ad": "Korkuluk",
+      "kategori_kodu": "KRK",
+      "sayfa": 31
+    },
+    {
+      "sira": 49,
+      "ifc": "IfcRamp",
+      "tr_ad": "Rampa",
+      "kategori_kodu": "RMP",
+      "sayfa": 31
+    },
+    {
+      "sira": 52,
+      "ifc": "IfcRoof",
+      "tr_ad": "Çatı",
+      "kategori_kodu": "CAT",
+      "sayfa": 31
+    },
+    {
+      "sira": 55,
+      "ifc": "IfcSite",
+      "tr_ad": "Saha",
+      "kategori_kodu": "SAH",
+      "sayfa": 31
+    },
+    {
+      "sira": 56,
+      "ifc": "IfcSlab",
+      "tr_ad": "Döşeme",
+      "kategori_kodu": "DSM",
+      "sayfa": 31
+    },
+    {
+      "sira": 58,
+      "ifc": "IfcSpace",
+      "tr_ad": "Mahal",
+      "kategori_kodu": "MHL",
+      "sayfa": 31
+    },
+    {
+      "sira": 60,
+      "ifc": "IfcSpatialZone",
+      "tr_ad": "Mekansal Zon",
+      "kategori_kodu": "MZN",
+      "sayfa": 31
+    },
+    {
+      "sira": 61,
+      "ifc": "IfcStair",
+      "tr_ad": "Merdiven",
+      "kategori_kodu": "MRD",
+      "sayfa": 31
+    },
+    {
+      "sira": 66,
+      "ifc": "IfcWall",
+      "tr_ad": "Duvar",
+      "kategori_kodu": "DVR",
+      "sayfa": 31
+    },
+    {
+      "sira": 67,
+      "ifc": "IfcWindow",
+      "tr_ad": "Pencere",
+      "kategori_kodu": "PNC",
+      "sayfa": 31
+    }
+  ],
+  "dogrulama": {
+    "yontem": "sayfa_gorseli",
+    "sayfalar": [
+      29,
+      30,
+      31
+    ],
+    "yapan": "yapay_zeka",
+    "tarih": "2026-12-01",
+    "not": "Satırlar PDF sayfa görüntülerinden okundu; OCR metni bu tablolarda kullanılamayacak kadar bozuk."
+  },
+  "kisi_onayi": null
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bimtr"
+version = "0.1.0"
+description = "Mimar ve mühendis denetiminde, ajan destekli BIM süreç yöneticisi ve Türkiye kural denetimi"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "İbrahim Halim Gökbulut" }]
+keywords = ["bim", "ifc", "openbim", "mcp", "aec", "turkiye"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Natural Language :: Turkish",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["ifcopenshell>=0.8.4", "mcp>=2.4,<3"]
+
+[project.optional-dependencies]
+gelistirme = ["pytest>=9", "ruff>=0.14"]
+
+[project.scripts]
+bimtr = "bimtr.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/h-skycloud/bimtr"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "ornekler", "docs", "README.md", "README.en.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "ornekler"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

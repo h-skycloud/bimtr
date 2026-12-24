@@ -1,0 +1,1153 @@
+{
+  "sema": "bimtr-kural-paketi/1",
+  "paket": {
+    "kimlik": "TR-EK6-SINIF",
+    "baslik": "EK-6 — Sınıf bazında zorunlu öznitelik ve özellik listeleri",
+    "surum": "0.1.0",
+    "kapsam": "pilot",
+    "kapsam_notu": "15 yapı elemanı/mahal sınıfı, IfcSite/IfcBuilding/IfcBuildingStorey ve TREpys_EmsalOzellikSeti için IfcSpatialZone. Kalan EK-6 tabloları henüz eklenmedi.",
+    "kaynak_belge": "RG-2026-33331-EK"
+  },
+  "okuma_kurallari": [
+    "Her tablo 'Zorunlu Öznitelik ve Özellik Listesi' başlığını taşır; bir satırın koşulu varsa 'kosul' alanına kaynaktaki ifadesiyle yazılır.",
+    "'veri_tipi_bilgi' tablodaki 'Veri Tipi (Bilgi Amaçlı)' sütunudur; IFC ölçü tipi değildir. IFC tipi IFC 4.3 özellik şablonundan ayrıca okunur.",
+    "'on_tanimli_tipler' sayfada basıldığı yazımla tutulur (ör. 'HAND RAIL'). IFC numaralandırma değeriyle eşleştirme araçta yapılır ve fark listesinde raporlanır.",
+    "'on_tanimli_tipler: null' tablonun bu sütununda '-' yazdığını belirtir."
+  ],
+  "ortak_dipnotlar": {
+    "malzeme_bicimi": {
+      "metin": "IfcRelAssociatesMaterial>IfcMaterial: Name girilirken 'Malzeme İsmi_Dayanım' biçimi kullanılır (örnek: Çelik_S355, Beton_C25).",
+      "kaynak": {
+        "sayfa": 38
+      }
+    },
+    "kaplama_alternatifi": {
+      "metin": "Kaplamalarla ilgili özellikler (1) IfcSpace içindeki tanımlarla ya da (2) IfcCovering'de belirtilen ilişkiler kurularak doğrudan modelleme ile tanımlanır; iki yöntemden biri zorunludur.",
+      "kaynak": {
+        "sayfa": [
+          59,
+          99
+        ]
+      }
+    }
+  },
+  "siniflar": [
+    {
+      "ifc": "IfcBeam",
+      "tablo": "6.3",
+      "sayfalar": [
+        38
+      ],
+      "on_tanimli_tipler": [
+        "BEAM",
+        "JOIST",
+        "HOLLOWCORE",
+        "LINTEL",
+        "SPANDREL",
+        "T_BEAM",
+        "GIRDER_SEGMENT",
+        "DIAPHRAGM",
+        "PIERCAP",
+        "HATSTONE",
+        "CORNICE",
+        "EDGEBEAM",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_BeamCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          38
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcBuilding",
+      "tablo": "6.7",
+      "sayfalar": [
+        42,
+        43,
+        44
+      ],
+      "on_tanimli_tipler": null,
+      "oznitelikler": [
+        {
+          "ad": "LongName",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "BuildingID",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "IsPermanentID",
+          "veri_tipi_bilgi": "Mantıksal"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "ConstructionMethod",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "FireProtectionClass",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "OccupancyType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "GrossPlannedArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "NetPlannedArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_BuildingCommon",
+          "ad": "NumberOfStoreys",
+          "veri_tipi_bilgi": "Sayı",
+          "kosul": "IfcBuildingStorey varlığının kullanılmadığı durumlarda belirtilir. IfcBuildingStorey kullanılmışsa kat sayısı oradan belirlenmelidir."
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "AddressLines",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "Town",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "Region",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Qto_BuildingBaseQuantities",
+          "ad": "Height",
+          "veri_tipi_bilgi": "Sayı",
+          "kosul": "Sadece yüksekliğin sabit olduğu durumda belirtilir."
+        },
+        {
+          "set": "Qto_BuildingBaseQuantities",
+          "ad": "EavesHeight",
+          "veri_tipi_bilgi": "Sayı",
+          "kosul": "Sadece yüksekliğin sabit olduğu durumda belirtilir."
+        },
+        {
+          "set": "Qto_BuildingBaseQuantities",
+          "ad": "FootPrintArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Qto_BuildingBaseQuantities",
+          "ad": "GrossFloorArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Qto_BuildingBaseQuantities",
+          "ad": "NetFloorArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "PostalBox",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "kaynak_notlari": [
+        "EavesHeight açıklaması kaynakta 'Bu katın standart net yüksekliği' olarak yazılmıştır; satır IfcBuilding tablosundadır. Metin olduğu gibi kaydedildi."
+      ],
+      "dogrulama": {
+        "gorsel": [
+          42,
+          43,
+          44
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcBuildingStorey",
+      "tablo": "6.8",
+      "sayfalar": [
+        45
+      ],
+      "on_tanimli_tipler": null,
+      "oznitelikler": [
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Qto_BuildingStoreyBaseQuantities",
+          "ad": "NetFloorArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_BuildingStoreyCommon",
+          "ad": "ElevationOfSSLRelative",
+          "veri_tipi_bilgi": "Sayı",
+          "kosul": "Seviye değişkenlik gösteriyorsa ve belirgin bir baskın kot bulunmuyorsa bu özellik girilmeyebilir."
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          45
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcColumn",
+      "tablo": "6.16",
+      "sayfalar": [
+        53,
+        54
+      ],
+      "on_tanimli_tipler": [
+        "COLUMN",
+        "PIERSTEM",
+        "PIERSTEM_SEGMENT",
+        "PILASTER",
+        "STANDCOLUMN",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_ColumnCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_ColumnCommon",
+          "ad": "LoadBearing",
+          "veri_tipi_bilgi": "Mantıksal"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          53
+        ],
+        "ocr": [
+          54
+        ]
+      }
+    },
+    {
+      "ifc": "IfcCovering",
+      "tablo": "6.20",
+      "sayfalar": [
+        58,
+        59
+      ],
+      "on_tanimli_tipler": [
+        "CEILING",
+        "CLADDING",
+        "COPING",
+        "FLOORING",
+        "INSULATION",
+        "MEMBRANE",
+        "MOLDING",
+        "ROOFING",
+        "SKIRTING BOARD",
+        "SLEEVING",
+        "TOPPING",
+        "WRAPPING",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        },
+        {
+          "ad": "MaterialLayer.Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "kaplama_alternatifi",
+          "iliski": "IfcRelAssociatesMaterial>IfcMaterialLayerSetUsage>IfcMaterialLayerSet>IfcMaterialLayer"
+        },
+        {
+          "ad": "MaterialLayer.LayerThickness",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "kaplama_alternatifi",
+          "iliski": "IfcRelAssociatesMaterial>IfcMaterialLayerSetUsage>IfcMaterialLayerSet>IfcMaterialLayer"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_CoveringCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "kaynak_notlari": [
+        "Kaplama kalınlığının 'Veri Tipi (Bilgi Amaçlı)' sütununda 'Metin' yazar; IFC'de LayerThickness bir uzunluk ölçüsüdür. Kaynak olduğu gibi kaydedildi."
+      ],
+      "dogrulama": {
+        "gorsel": [
+          58
+        ],
+        "ocr": [
+          59
+        ]
+      }
+    },
+    {
+      "ifc": "IfcDoor",
+      "tablo": "6.25",
+      "sayfalar": [
+        64
+      ],
+      "on_tanimli_tipler": [
+        "BOOM BARRIER",
+        "DOOR",
+        "GATE",
+        "TRAPDOOR",
+        "TURNSTILE",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_DoorCommon",
+          "ad": "IsExternal",
+          "veri_tipi_bilgi": "Mantıksal"
+        },
+        {
+          "set": "Pset_DoorCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_DoorCommon",
+          "ad": "FireExit",
+          "veri_tipi_bilgi": "Mantıksal"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          64
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcFooting",
+      "tablo": "6.34",
+      "sayfalar": [
+        73
+      ],
+      "on_tanimli_tipler": [
+        "CAISSON FOUNDATION",
+        "FOOTING BEAM",
+        "PAD FOOTING",
+        "PILE CAP",
+        "STRIP FOOTING",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [],
+      "dogrulama": {
+        "gorsel": [
+          73
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcMember",
+      "tablo": "6.40",
+      "sayfalar": [
+        79
+      ],
+      "on_tanimli_tipler": [
+        "ARCH_SEGMENT",
+        "BRACE",
+        "CHORD",
+        "COLLAR",
+        "MEMBER",
+        "MULLION",
+        "PLATE",
+        "POST",
+        "PURLIN",
+        "RAFTER",
+        "STAY_CABLE",
+        "STIFFENING_RIB",
+        "STRINGER",
+        "STRUCTURALCABLE",
+        "STRUT",
+        "STUD",
+        "SUSPENDER",
+        "SUSPENSION_CABLE",
+        "TIEBAR",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_MemberCommon",
+          "ad": "IsExternal",
+          "veri_tipi_bilgi": "Mantıksal"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          79
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcPile",
+      "tablo": "6.44",
+      "sayfalar": [
+        83
+      ],
+      "on_tanimli_tipler": [
+        "BORED",
+        "DRIVEN",
+        "JETGROUTING",
+        "COHESION",
+        "FRICTION",
+        "SUPPORT",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [],
+      "dogrulama": {
+        "gorsel": [
+          83
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcRailing",
+      "tablo": "6.48",
+      "sayfalar": [
+        87
+      ],
+      "on_tanimli_tipler": [
+        "HAND RAIL",
+        "GUARD RAIL",
+        "BALUSTRADE",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        }
+      ],
+      "ozellikler": [],
+      "dogrulama": {
+        "gorsel": [
+          87
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcRamp",
+      "tablo": "6.49",
+      "sayfalar": [
+        88
+      ],
+      "on_tanimli_tipler": [
+        "STRAIGHT RUN RAMP",
+        "TWO STRAIGHT RUN RAMP",
+        "QUARTER TURN RAMP",
+        "TWO QUARTER TURN RAMP",
+        "HALF TURN RAMP",
+        "SPIRAL RAMP",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [],
+      "dogrulama": {
+        "gorsel": [
+          88
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcRoof",
+      "tablo": "6.52",
+      "sayfalar": [
+        91
+      ],
+      "on_tanimli_tipler": [
+        "FLAT ROOF",
+        "SHED ROOF",
+        "GABLE ROOF",
+        "HIP ROOF",
+        "HIPPED GABLE ROOF",
+        "GAMBREL ROOF",
+        "MANSARD ROOF",
+        "BARREL ROOF",
+        "RAINBOW ROOF",
+        "BUTTERFLY ROOF",
+        "PAVILION ROOF",
+        "DOME ROOF",
+        "FREEFORM",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_RoofCommon",
+          "ad": "IsExternal",
+          "veri_tipi_bilgi": "Mantıksal"
+        },
+        {
+          "set": "Pset_RoofCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          91
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcSite",
+      "tablo": "6.55",
+      "sayfalar": [
+        94,
+        95
+      ],
+      "on_tanimli_tipler": null,
+      "oznitelikler": [
+        {
+          "ad": "ObjectType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "LongName",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "RefElevation",
+          "veri_tipi_bilgi": "Sayı"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_SiteCommon",
+          "ad": "FloorAreaRatio",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_SiteCommon",
+          "ad": "SiteCoverageRatio",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_SiteCommon",
+          "ad": "TotalArea",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "AddressLines",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "Town",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_Address",
+          "ad": "Region",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_LandRegistration",
+          "ad": "LandID",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_LandRegistration",
+          "ad": "LandTitleID",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "TREpys_ParselOzellikSeti",
+          "ad": "TAKS",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "TREpys_ParselOzellikSeti",
+          "ad": "KAKS",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "TREpys_ParselOzellikSeti",
+          "ad": "CekmeOn",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "TREpys_ParselOzellikSeti",
+          "ad": "CekmeYan",
+          "veri_tipi_bilgi": "Sayı"
+        },
+        {
+          "set": "TREpys_ParselOzellikSeti",
+          "ad": "CekmeArka",
+          "veri_tipi_bilgi": "Sayı"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          94,
+          95
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcSlab",
+      "tablo": "6.56",
+      "sayfalar": [
+        96
+      ],
+      "on_tanimli_tipler": [
+        "APPROACH SLAB",
+        "BASE SLAB",
+        "FLOOR",
+        "LANDING",
+        "PAVING",
+        "ROOF",
+        "SIDEWALK",
+        "TRACK SLAB",
+        "WEARING",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_SlabCommon",
+          "ad": "IsExternal",
+          "veri_tipi_bilgi": "Mantıksal"
+        },
+        {
+          "set": "Pset_SlabCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          96
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcSpace",
+      "tablo": "6.58",
+      "sayfalar": [
+        98,
+        99
+      ],
+      "on_tanimli_tipler": [
+        "SPACE",
+        "PARKING",
+        "GFA",
+        "INTERNAL",
+        "EXTERNAL",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_SpaceCoveringRequirements",
+          "ad": "FloorCovering",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "kaplama_alternatifi",
+          "alternatif": "IfcCovering(FLOORING)"
+        },
+        {
+          "set": "Pset_SpaceCoveringRequirements",
+          "ad": "FloorCoveringThickness",
+          "veri_tipi_bilgi": "Sayı",
+          "dipnot": "kaplama_alternatifi",
+          "alternatif": "IfcCovering(FLOORING)"
+        },
+        {
+          "set": "Pset_SpaceCoveringRequirements",
+          "ad": "WallCovering",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "kaplama_alternatifi",
+          "alternatif": "IfcCovering(CLADDING)"
+        },
+        {
+          "set": "Pset_SpaceCoveringRequirements",
+          "ad": "WallCoveringThickness",
+          "veri_tipi_bilgi": "Sayı",
+          "dipnot": "kaplama_alternatifi",
+          "alternatif": "IfcCovering(CLADDING)"
+        },
+        {
+          "set": "Pset_SpaceCoveringRequirements",
+          "ad": "CeilingCovering",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "kaplama_alternatifi",
+          "alternatif": "IfcCovering(CEILING)"
+        },
+        {
+          "set": "Pset_SpaceCoveringRequirements",
+          "ad": "CeilingCoveringThickness",
+          "veri_tipi_bilgi": "Sayı",
+          "dipnot": "kaplama_alternatifi",
+          "alternatif": "IfcCovering(CEILING)"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          98,
+          99
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcSpatialZone",
+      "tablo": "6.60",
+      "sayfalar": [
+        101
+      ],
+      "on_tanimli_tipler": null,
+      "oznitelikler": [
+        {
+          "ad": "Description",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "LongName",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "TREpys_EmsalOzellikSeti",
+          "ad": "EmsalDurumu",
+          "veri_tipi_bilgi": "Metin",
+          "izinli_degerler": [
+            "DAHIL",
+            "HARIC",
+            "DIGER"
+          ],
+          "dipnot": "DIGER girildiğinde açıklama Attribute: Description alanına yazılır."
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          101
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcStair",
+      "tablo": "6.61",
+      "sayfalar": [
+        102
+      ],
+      "on_tanimli_tipler": [
+        "STRAIGHT RUN STAIR",
+        "TWO STRAIGHT RUN STAIR",
+        "QUARTER WINDING STAIR",
+        "QUARTER TURN STAIR",
+        "HALF WINDING STAIR",
+        "HALF TURN STAIR",
+        "TWO QUARTER WINDING STAIR",
+        "TWO QUARTER TURN STAIR",
+        "THREE QUARTER WINDING STAIR",
+        "THREE QUARTER TURN STAIR",
+        "SPIRAL STAIR",
+        "DOUBLE RETURN STAIR",
+        "CURVED RUN STAIR",
+        "TWO CURVED RUN STAIR",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_StairCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "set": "Pset_StairCommon",
+          "ad": "FireExit",
+          "veri_tipi_bilgi": "Mantıksal"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          102
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcWall",
+      "tablo": "6.66",
+      "sayfalar": [
+        107
+      ],
+      "on_tanimli_tipler": [
+        "ELEMENTED WALL",
+        "MOVABLE",
+        "PARAPET",
+        "PARTITIONING",
+        "PLUMBING WALL",
+        "POLYGONAL",
+        "RETAINING WALL",
+        "SHEAR",
+        "SOLIDWALL",
+        "STANDARD",
+        "WAVEWALL",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        },
+        {
+          "ad": "Material",
+          "veri_tipi_bilgi": "Metin",
+          "dipnot": "malzeme_bicimi"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_WallCommon",
+          "ad": "IsExternal",
+          "veri_tipi_bilgi": "Mantıksal"
+        },
+        {
+          "set": "Pset_WallCommon",
+          "ad": "FireRating",
+          "veri_tipi_bilgi": "Metin"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          107
+        ],
+        "ocr": []
+      }
+    },
+    {
+      "ifc": "IfcWindow",
+      "tablo": "6.67",
+      "sayfalar": [
+        108
+      ],
+      "on_tanimli_tipler": [
+        "WINDOW",
+        "SKYLIGHT",
+        "LIGHTDOME",
+        "USERDEFINED",
+        "NOTDEFINED"
+      ],
+      "oznitelikler": [
+        {
+          "ad": "PredefinedType",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Name",
+          "veri_tipi_bilgi": "Metin"
+        },
+        {
+          "ad": "Tag",
+          "veri_tipi_bilgi": "Sayı veya Metin"
+        }
+      ],
+      "ozellikler": [
+        {
+          "set": "Pset_WindowCommon",
+          "ad": "IsExternal",
+          "veri_tipi_bilgi": "Mantıksal"
+        }
+      ],
+      "dogrulama": {
+        "gorsel": [
+          108
+        ],
+        "ocr": []
+      }
+    }
+  ],
+  "dogrulama": {
+    "yapan": "yapay_zeka",
+    "tarih": "2026-12-01",
+    "not": "'gorsel' sayfalar PDF sayfa görüntülerinden, 'ocr' sayfalar yalnız OCR metninden okundu. OCR satırları kişi incelemesinde görüntüyle karşılaştırılmalıdır."
+  },
+  "kisi_onayi": null
+}

@@ -1,0 +1,29 @@
+{
+  "sema": "bimtr-surec/1",
+  "surum": "0.1.0",
+  "nitelik": "urun_karari",
+  "not": "Aşamalar, bağımlılıklar ve onay rolleri BIMTR'nin ürün kararıdır; bir yönetmelik hükmü değildir. İdarenin istediği müellif ve onay düzeni ayrıca kontrol edilir.",
+  "roller": {
+    "mimar": "Mimar",
+    "insaat_muhendisi": "İnşaat mühendisi",
+    "makina_muhendisi": "Makina mühendisi",
+    "elektrik_muhendisi": "Elektrik mühendisi",
+    "santiye_sefi": "Şantiye şefi"
+  },
+  "teslim_turleri": {
+    "eskiz": "Eskiz veya program notu",
+    "model": "IFC modeli",
+    "pafta": "Pafta (PDF)",
+    "rapor": "Rapor"
+  },
+  "asamalar": [
+    {"kimlik": "eskiz", "ad": "Eskiz", "bagimli": [], "teslimler": ["eskiz"], "onay_rolleri": ["mimar"]},
+    {"kimlik": "on_proje", "ad": "Ön proje", "bagimli": ["eskiz"], "teslimler": ["model"], "onay_rolleri": ["mimar"]},
+    {"kimlik": "kesin_proje", "ad": "Kesin mimari proje", "bagimli": ["on_proje"], "teslimler": ["model", "pafta"], "onay_rolleri": ["mimar"]},
+    {"kimlik": "tasiyici", "ad": "Taşıyıcı sistem", "bagimli": ["on_proje"], "teslimler": ["model"], "onay_rolleri": ["insaat_muhendisi"]},
+    {"kimlik": "mekanik", "ad": "Mekanik tesisat", "bagimli": ["on_proje"], "teslimler": ["model"], "onay_rolleri": ["makina_muhendisi"]},
+    {"kimlik": "elektrik", "ad": "Elektrik tesisatı", "bagimli": ["on_proje"], "teslimler": ["model"], "onay_rolleri": ["elektrik_muhendisi"]},
+    {"kimlik": "koordinasyon", "ad": "Disiplinler arası koordinasyon", "bagimli": ["kesin_proje", "tasiyici", "mekanik", "elektrik"], "teslimler": ["rapor"], "onay_rolleri": ["mimar"]},
+    {"kimlik": "ruhsat", "ad": "Ruhsat projesi", "bagimli": ["koordinasyon"], "teslimler": ["model", "pafta"], "onay_rolleri": ["mimar", "insaat_muhendisi", "makina_muhendisi", "elektrik_muhendisi"]}
+  ]
+}

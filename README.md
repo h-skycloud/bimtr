@@ -39,7 +39,7 @@ koordinasyon ve ruhsat projesi.
 Python 3.11 veya üstü gerekir.
 
 ```sh
-git clone https://github.com/h-skycloud/bimtr
+git clone https://github.com/hgbulut/bimtr
 cd bimtr
 pip install -e .
 python ornekler/uctan_uca.py

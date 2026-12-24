@@ -27,7 +27,7 @@ gelistirme = ["pytest>=9", "ruff>=0.14"]
 bimtr = "bimtr.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/h-skycloud/bimtr"
+Homepage = "https://github.com/hgbulut/bimtr"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "ornekler", "docs", "README.md", "README.en.md", "LICENSE"]

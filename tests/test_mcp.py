@@ -45,8 +45,11 @@ def test_ajan_kendi_isini_kontrol_edemez_ve_nedenini_gorur(proje):
     assert kontrol.is_error and "başka biri" in kontrol.content[0].text
 
 
-@pytest.mark.parametrize("dosya", ["../../gizli.txt", "C:/Windows/win.ini", "/etc/passwd"])
-def test_ajan_proje_disina_uzanamaz(proje, dosya):
+@pytest.mark.parametrize("mutlak", [False, True])
+def test_ajan_proje_disina_uzanamaz(proje, mutlak):
+    gizli = proje.dizin.parent / f"{proje.dizin.name}-gizli.txt"
+    gizli.write_text("gizli", encoding="utf-8")
+    dosya = str(gizli) if mutlak else f"../{gizli.name}"
     sonuc, = cagir(
         sunucu_kur(proje.dizin, "ajan"),
         ("teslim_kaydet", {"asama": "eskiz", "tur": "eskiz", "dosya": dosya}),

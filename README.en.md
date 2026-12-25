@@ -1,12 +1,12 @@
-# BIMTR
+# Arkitra
 
 Open-source process manager and checker for building projects, from first sketch to permit set and
 construction site. AI agents prepare the work, a second agent or person reviews it, and
 **only an architect or engineer can approve it.** The main documentation is in [Turkish](README.md).
 
-> **Status: 0.1, early development.** The process, IFC checking and site-record core works. Generating a
-> model from a sketch and producing building-services design are planned, not built. Do not use it for a
-> real permit application. BIMTR is not an official product of any authority.
+> **Status: 0.1, early development.** The process, IFC checking and site-record core works. The desktop
+> panel, generating a model from a sketch and producing building-services design are planned, not built. Do not use it for a
+> real permit application. Arkitra is not an official product of any authority.
 
 ## What works today
 
@@ -31,8 +31,8 @@ and they do not protect against someone with full control of the computer.
 ## Try it
 
 ```sh
-git clone https://github.com/hgbulut/bimtr
-cd bimtr
+git clone https://github.com/hgbulut/arkitra
+cd arkitra
 pip install -e .
 python ornekler/uctan_uca.py
 ```

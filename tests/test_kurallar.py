@@ -1,7 +1,7 @@
 import pytest
 
-from bimtr.hatalar import BimtrHatasi
-from bimtr.kurallar import kural_deposu, sadelestir
+from arkitra.hatalar import ArkitraHatasi
+from arkitra.kurallar import kural_deposu, sadelestir
 
 
 def test_sinif_kaynagiyla_gelir():
@@ -24,7 +24,7 @@ def test_turkce_harfler():
 
 
 def test_paket_disi_sinif_gereksinimsiz_sayilmaz():
-    with pytest.raises(BimtrHatasi, match="anlamına gelmez"):
+    with pytest.raises(ArkitraHatasi, match="anlamına gelmez"):
         kural_deposu().sinif("IfcBoiler")
 
 

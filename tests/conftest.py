@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from ornek_model import ornek_model
 
-from bimtr.kayit import Aktor
-from bimtr.proje import Proje
+from arkitra.kayit import Aktor
+from arkitra.proje import Proje
 
 MIMAR = Aktor("insan", "Deneme Mimar")
 AJAN = Aktor("ajan", "tasarim-ajani")

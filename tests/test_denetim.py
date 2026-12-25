@@ -6,8 +6,8 @@ import ifcopenshell.util.element as eleman_araci
 import pytest
 from ornek_model import ornek_model
 
-from bimtr.denetim import GUID_SINIRI, ifc_denetle
-from bimtr.hatalar import BimtrHatasi
+from arkitra.denetim import GUID_SINIRI, ifc_denetle
+from arkitra.hatalar import ArkitraHatasi
 
 
 @pytest.fixture
@@ -122,5 +122,5 @@ def test_eski_sema_uyarilir(denetle):
 def test_bozuk_dosya_aciklamayla_reddedilir(tmp_path):
     yol = tmp_path / "bozuk.ifc"
     yol.write_text("bu bir ifc değil", encoding="utf-8")
-    with pytest.raises(BimtrHatasi, match="açılamadı"):
+    with pytest.raises(ArkitraHatasi, match="açılamadı"):
         ifc_denetle(yol)

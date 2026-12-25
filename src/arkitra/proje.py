@@ -16,11 +16,11 @@ from pathlib import Path
 from typing import Any
 
 from .denetim import dosya_ozeti, ifc_ac, ifc_denetle
-from .hatalar import BimtrHatasi
+from .hatalar import ArkitraHatasi
 from .kayit import Aktor, Kayit, ozet
 from .kurallar import kural_deposu, veri_oku
 
-KLASOR = ".bimtr"
+KLASOR = ".arkitra"
 SAHA_TURLERI = ("soru", "uygunsuzluk", "gunluk")
 MODEL_ONCELIGI = ("ruhsat", "kesin_proje", "on_proje")
 OLAY_TURLERI = (
@@ -48,7 +48,7 @@ class Durum:
         self._dosya_sorunlari: dict[str, list[str]] = {}
         for olay in olaylar:
             if olay["tur"] not in OLAY_TURLERI:
-                raise BimtrHatasi(f"Kayıtta bilinmeyen olay türü var: {olay['tur']}. BIMTR sürümü eski olabilir.")
+                raise ArkitraHatasi(f"Kayıtta bilinmeyen olay türü var: {olay['tur']}. Arkitra sürümü eski olabilir.")
             getattr(self, f"_{olay['tur']}")(olay, olay["veri"])
 
     # Olay işleyicileri
@@ -229,16 +229,16 @@ class Proje:
         self.dizin = Path(dizin).resolve()
         self.kayit = Kayit(self.dizin / KLASOR / "olaylar.jsonl")
         if not self.kayit.yol.exists():
-            raise BimtrHatasi(f"{self.dizin} bir BIMTR projesi değil. Önce `bimtr kur` çalıştırın.")
+            raise ArkitraHatasi(f"{self.dizin} bir Arkitra projesi değil. Önce `arkitra kur` çalıştırın.")
 
     @classmethod
     def kur(cls, dizin: Path | str, ad: str, aktor: Aktor) -> Proje:
         yol = Path(dizin).resolve()
         if not ad.strip():
-            raise BimtrHatasi("Proje adı boş olamaz.")
+            raise ArkitraHatasi("Proje adı boş olamaz.")
         kayit = Kayit(yol / KLASOR / "olaylar.jsonl")
         if kayit.yol.exists():
-            raise BimtrHatasi(f"{yol} içinde zaten bir BIMTR projesi var.")
+            raise ArkitraHatasi(f"{yol} içinde zaten bir Arkitra projesi var.")
         kayit.ekle("proje_kuruldu", aktor, {"ad": ad.strip(), "surec_surumu": veri_oku("surec.json")["surum"]})
         return cls(yol)
 
@@ -250,7 +250,7 @@ class Proje:
         olaylar = self.kayit.oku()
         sorunlar = self.kayit.sorunlar(olaylar)
         if sorunlar:
-            raise BimtrHatasi("Olay kaydı değiştirilmiş; durum hesaplanmadı:\n- " + "\n- ".join(sorunlar))
+            raise ArkitraHatasi("Olay kaydı değiştirilmiş; durum hesaplanmadı:\n- " + "\n- ".join(sorunlar))
         return Durum(self.dizin, olaylar, self.surec)
 
     # Ajanların da yapabildiği işlemler
@@ -258,7 +258,7 @@ class Proje:
     def teslim_et(self, asama: str, tur: str, dosya: str, aktor: Aktor) -> dict[str, Any]:
         tanim = self._asama(asama)
         if tur not in tanim["teslimler"]:
-            raise BimtrHatasi(f"'{tanim['ad']}' için geçerli teslim türleri: {', '.join(tanim['teslimler'])}")
+            raise ArkitraHatasi(f"'{tanim['ad']}' için geçerli teslim türleri: {', '.join(tanim['teslimler'])}")
         self._aktor_denetle(aktor)
         yol = self._icerideki_dosya(dosya)
         if tur == "model":
@@ -280,9 +280,9 @@ class Proje:
         durum = self.durum()
         model = durum.teslimler[asama].get("model")
         if model is None:
-            raise BimtrHatasi("Bu aşamada teslim edilmiş bir model yok.")
+            raise ArkitraHatasi("Bu aşamada teslim edilmiş bir model yok.")
         if durum.dosya_sorunlari(asama):
-            raise BimtrHatasi(" ".join(durum.dosya_sorunlari(asama)))
+            raise ArkitraHatasi(" ".join(durum.dosya_sorunlari(asama)))
         rapor = ifc_denetle(self.dizin / model["dosya"])
         yol = self.dizin / KLASOR / "raporlar" / f"{asama}-{rapor['sha256'][:12]}.json"
         yol.parent.mkdir(parents=True, exist_ok=True)
@@ -306,15 +306,15 @@ class Proje:
         self._asama(asama)
         self._aktor_denetle(aktor)
         if sonuc not in ("uygun", "sorunlu"):
-            raise BimtrHatasi("Kontrol sonucu 'uygun' veya 'sorunlu' olmalı.")
+            raise ArkitraHatasi("Kontrol sonucu 'uygun' veya 'sorunlu' olmalı.")
         if not aciklama.strip():
-            raise BimtrHatasi("Neyin kontrol edildiğini yazın.")
+            raise ArkitraHatasi("Neyin kontrol edildiğini yazın.")
         durum = self.durum()
         if not durum.teslimler[asama]:
-            raise BimtrHatasi("Bu aşamada kontrol edilecek bir teslim yok.")
+            raise ArkitraHatasi("Bu aşamada kontrol edilecek bir teslim yok.")
         hazirlayanlar = {Aktor(**t["aktor"]).anahtar for t in durum.teslimler[asama].values()}
         if aktor.anahtar in hazirlayanlar:
-            raise BimtrHatasi(f"{aktor.ad} bu aşamayı hazırladı; kontrolü başka biri yapmalı.")
+            raise ArkitraHatasi(f"{aktor.ad} bu aşamayı hazırladı; kontrolü başka biri yapmalı.")
         veri = {"asama": asama, "parmak_izi": durum.parmak_izi(asama), "sonuc": sonuc, "not": aciklama.strip()}
         self.kayit.ekle("kontrol", aktor, veri)
         return veri
@@ -324,9 +324,9 @@ class Proje:
     ) -> dict[str, Any]:
         """Saha sorusu, uygunsuzluk veya günlük; istenirse modeldeki elemana bağlanır."""
         if tur not in SAHA_TURLERI:
-            raise BimtrHatasi(f"Saha kaydı türü şunlardan biri olmalı: {', '.join(SAHA_TURLERI)}")
+            raise ArkitraHatasi(f"Saha kaydı türü şunlardan biri olmalı: {', '.join(SAHA_TURLERI)}")
         if not baslik.strip():
-            raise BimtrHatasi("Saha kaydının başlığı boş olamaz.")
+            raise ArkitraHatasi("Saha kaydının başlığı boş olamaz.")
         self._aktor_denetle(aktor)
         durum = self.durum()
         veri: dict[str, Any] = {
@@ -351,7 +351,7 @@ class Proje:
         durum = self.durum()
         self._acik_saha(durum, no)
         if not metin.strip():
-            raise BimtrHatasi("Yanıt boş olamaz.")
+            raise ArkitraHatasi("Yanıt boş olamaz.")
         veri: dict[str, Any] = {"no": no, "metin": metin.strip()}
         if revizyon_asamasi:
             self._asama(revizyon_asamasi)
@@ -365,7 +365,7 @@ class Proje:
         self._insan_olmali(aktor)
         gecersiz = [r for r in roller if r not in self.surec["roller"]]
         if gecersiz or not roller:
-            raise BimtrHatasi(f"Geçerli roller: {', '.join(self.surec['roller'])}")
+            raise ArkitraHatasi(f"Geçerli roller: {', '.join(self.surec['roller'])}")
         self.kayit.ekle("kisi_eklendi", aktor, {"ad": Aktor("insan", ad).ad.strip(), "roller": roller})
 
     def onayla(self, asama: str, rol: str, aktor: Aktor, gerekce: str = "") -> dict[str, Any]:
@@ -373,15 +373,15 @@ class Proje:
         durum = self.durum()
         self._rolu_olmali(durum, aktor, rol)
         if rol not in tanim["onay_rolleri"]:
-            raise BimtrHatasi(f"'{tanim['ad']}' onayı şu rollerden beklenir: {', '.join(tanim['onay_rolleri'])}")
+            raise ArkitraHatasi(f"'{tanim['ad']}' onayı şu rollerden beklenir: {', '.join(tanim['onay_rolleri'])}")
         engeller = durum.engeller(asama)
         if engeller:
-            raise BimtrHatasi("Onaya hazır değil:\n- " + "\n- ".join(engeller))
+            raise ArkitraHatasi("Onaya hazır değil:\n- " + "\n- ".join(engeller))
         if rol not in durum.bekleyen_roller(asama):
-            raise BimtrHatasi("Bu rol, aşamanın bu hâlini zaten onaylamış.")
+            raise ArkitraHatasi("Bu rol, aşamanın bu hâlini zaten onaylamış.")
         denetim = durum.denetim(asama)
         if denetim and denetim["ozet"]["hata"] and not gerekce.strip():
-            raise BimtrHatasi(
+            raise ArkitraHatasi(
                 f"Denetimde {denetim['ozet']['hata']} hata var ({denetim['rapor']}). "
                 "Yine de onaylamak için gerekçe yazın."
             )
@@ -400,11 +400,12 @@ class Proje:
         durum = self.durum()
         self._rolu_olmali(durum, aktor, rol)
         if rol not in tanim["onay_rolleri"]:
-            raise BimtrHatasi(f"'{tanim['ad']}' aşamasını şu roller iade edebilir: {', '.join(tanim['onay_rolleri'])}")
+            roller = ", ".join(tanim["onay_rolleri"])
+            raise ArkitraHatasi(f"'{tanim['ad']}' aşamasını şu roller iade edebilir: {roller}")
         if not durum.teslimler[asama]:
-            raise BimtrHatasi("Bu aşamada iade edilecek bir teslim yok.")
+            raise ArkitraHatasi("Bu aşamada iade edilecek bir teslim yok.")
         if not neden.strip():
-            raise BimtrHatasi("İade nedeni boş olamaz.")
+            raise ArkitraHatasi("İade nedeni boş olamaz.")
         veri = {"asama": asama, "rol": rol, "parmak_izi": durum.parmak_izi(asama), "neden": neden.strip()}
         self.kayit.ekle("iade", aktor, veri)
         return veri
@@ -415,14 +416,14 @@ class Proje:
         self._kayitli_kisi(durum, aktor)
         kayit = self._acik_saha(durum, no)
         if kayit["tur"] != "gunluk" and not kayit["yanitlar"]:
-            raise BimtrHatasi("Ofis yanıtı olmayan kayıt kapatılamaz.")
+            raise ArkitraHatasi("Ofis yanıtı olmayan kayıt kapatılamaz.")
         for yanit in kayit["yanitlar"]:
             revizyon = yanit.get("revizyon")
             if not revizyon:
                 continue
             asama = revizyon["asama"]
             if durum.parmak_izi(asama) == revizyon["parmak_izi"] or not durum.onayli(asama):
-                raise BimtrHatasi(
+                raise ArkitraHatasi(
                     f"'{durum.asamalar[asama]['ad']}' revizyonu teslim edilip onaylanmadan kapatılamaz."
                 )
         veri = {"no": no, "not": aciklama.strip()}
@@ -435,21 +436,21 @@ class Proje:
         for asama in self.surec["asamalar"]:
             if asama["kimlik"] == kimlik:
                 return asama
-        raise BimtrHatasi(f"Aşama yok: {kimlik}. Aşamalar: {', '.join(a['kimlik'] for a in self.surec['asamalar'])}")
+        raise ArkitraHatasi(f"Aşama yok: {kimlik}. Aşamalar: {', '.join(a['kimlik'] for a in self.surec['asamalar'])}")
 
     def _icerideki_dosya(self, dosya: str) -> Path:
         """Ajanın proje klasörü dışındaki dosyalara uzanmasını engeller."""
         yol = (self.dizin / dosya).resolve()
         if not yol.is_relative_to(self.dizin) or yol.is_relative_to(self.dizin / KLASOR):
-            raise BimtrHatasi("Dosya proje klasörünün içinde olmalı.")
+            raise ArkitraHatasi("Dosya proje klasörünün içinde olmalı.")
         if not yol.is_file():
-            raise BimtrHatasi(f"Dosya bulunamadı: {dosya}")
+            raise ArkitraHatasi(f"Dosya bulunamadı: {dosya}")
         return yol
 
     @staticmethod
     def _insan_olmali(aktor: Aktor) -> None:
         if aktor.tur != "insan":
-            raise BimtrHatasi("Bu işlemi yalnız bir kişi yapabilir; ajanlar onay veremez.")
+            raise ArkitraHatasi("Bu işlemi yalnız bir kişi yapabilir; ajanlar onay veremez.")
 
     def _aktor_denetle(self, aktor: Aktor) -> None:
         if aktor.tur == "insan":
@@ -459,20 +460,20 @@ class Proje:
         self._insan_olmali(aktor)
         kisi = durum.kisiler.get(aktor.anahtar)
         if kisi is None:
-            raise BimtrHatasi(f"{aktor.ad} projede kayıtlı değil. Önce `bimtr kisi-ekle` ile ekleyin.")
+            raise ArkitraHatasi(f"{aktor.ad} projede kayıtlı değil. Önce `arkitra kisi-ekle` ile ekleyin.")
         return kisi
 
     def _rolu_olmali(self, durum: Durum, aktor: Aktor, rol: str) -> None:
         if rol not in self._kayitli_kisi(durum, aktor)["roller"]:
-            raise BimtrHatasi(f"{aktor.ad} projede '{rol}' rolüyle kayıtlı değil.")
+            raise ArkitraHatasi(f"{aktor.ad} projede '{rol}' rolüyle kayıtlı değil.")
 
     @staticmethod
     def _acik_saha(durum: Durum, no: int) -> dict[str, Any]:
         kayit = durum.saha.get(no)
         if kayit is None:
-            raise BimtrHatasi(f"{no} numaralı saha kaydı yok.")
+            raise ArkitraHatasi(f"{no} numaralı saha kaydı yok.")
         if kayit["durum"] == "kapandi":
-            raise BimtrHatasi(f"{no} numaralı saha kaydı kapalı.")
+            raise ArkitraHatasi(f"{no} numaralı saha kaydı kapalı.")
         return kayit
 
     def _elemani_bul(self, durum: Durum, guid: str) -> dict[str, Any]:
@@ -481,11 +482,11 @@ class Proje:
             if not model:
                 continue
             if durum.dosya_sorunlari(asama):
-                raise BimtrHatasi(" ".join(durum.dosya_sorunlari(asama)))
+                raise ArkitraHatasi(" ".join(durum.dosya_sorunlari(asama)))
             try:
                 eleman = ifc_ac(self.dizin / model["dosya"]).by_guid(guid)
             except RuntimeError:
-                raise BimtrHatasi(f"{guid} kimlikli eleman '{durum.asamalar[asama]['ad']}' modelinde yok.") from None
+                raise ArkitraHatasi(f"{guid} kimlikli eleman '{durum.asamalar[asama]['ad']}' modelinde yok.") from None
             return {
                 "guid": guid,
                 "sinif": eleman.is_a(),
@@ -493,4 +494,4 @@ class Proje:
                 "asama": asama,
                 "model_sha256": model["sha256"],
             }
-        raise BimtrHatasi("Eleman bağlanacak bir mimari model henüz teslim edilmemiş.")
+        raise ArkitraHatasi("Eleman bağlanacak bir mimari model henüz teslim edilmemiş.")

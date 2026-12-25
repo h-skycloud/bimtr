@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "bimtr"
+name = "arkitra"
 version = "0.1.0"
 description = "Mimar ve mühendis denetiminde, ajan destekli BIM süreç yöneticisi ve Türkiye kural denetimi"
 readme = "README.md"
@@ -24,10 +24,10 @@ dependencies = ["ifcopenshell>=0.8.4", "mcp>=2.4,<3"]
 gelistirme = ["pytest>=9", "ruff>=0.14"]
 
 [project.scripts]
-bimtr = "bimtr.cli:main"
+arkitra = "arkitra.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/hgbulut/bimtr"
+Homepage = "https://github.com/hgbulut/arkitra"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "ornekler", "docs", "README.md", "README.en.md", "LICENSE"]

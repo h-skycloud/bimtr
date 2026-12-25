@@ -1,8 +1,8 @@
 {
-  "sema": "bimtr-surec/1",
+  "sema": "arkitra-surec/1",
   "surum": "0.1.0",
   "nitelik": "urun_karari",
-  "not": "Aşamalar, bağımlılıklar ve onay rolleri BIMTR'nin ürün kararıdır; bir yönetmelik hükmü değildir. İdarenin istediği müellif ve onay düzeni ayrıca kontrol edilir.",
+  "not": "Aşamalar, bağımlılıklar ve onay rolleri Arkitra'nın ürün kararıdır; bir yönetmelik hükmü değildir. İdarenin istediği müellif ve onay düzeni ayrıca kontrol edilir.",
   "roller": {
     "mimar": "Mimar",
     "insaat_muhendisi": "İnşaat mühendisi",

@@ -4,8 +4,8 @@ import sys
 
 import pytest
 
-from bimtr.hatalar import BimtrHatasi
-from bimtr.kayit import Aktor, Kayit
+from arkitra.hatalar import ArkitraHatasi
+from arkitra.kayit import Aktor, Kayit
 
 SISTEM = Aktor("sistem", "test")
 
@@ -32,13 +32,13 @@ def test_gecmis_degisirse_gorulur_ve_ustune_yazilmaz(tmp_path, bozma):
         satirlar[1] = json.dumps(olay)
     kayit.yol.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
     assert kayit.dogrula()
-    with pytest.raises(BimtrHatasi, match="bozuk"):
+    with pytest.raises(ArkitraHatasi, match="bozuk"):
         kayit.ekle("deneme", SISTEM, {})
 
 
 def test_ayni_anda_yazan_surecler_zinciri_bozmaz(tmp_path):
     kod = (
-        "import sys; from pathlib import Path; from bimtr.kayit import Aktor, Kayit\n"
+        "import sys; from pathlib import Path; from arkitra.kayit import Aktor, Kayit\n"
         "k = Kayit(Path(sys.argv[1]))\n"
         "for i in range(15): k.ekle('deneme', Aktor('ajan', sys.argv[2]), {'i': i})\n"
     )

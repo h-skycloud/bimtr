@@ -1,13 +1,13 @@
-# BIMTR
+# Arkitra
 
 Yapı projesini eskizden ruhsata ve şantiyeye kadar yöneten ve denetleyen açık kaynak sistem.
 İşi yapay zekâ ajanları hazırlar, başka bir ajan ya da kişi kontrol eder, **onayı yalnız mimar ve mühendis verir.**
 
 [English summary](README.en.md)
 
-> **Durum: 0.1, erken geliştirme.** Süreç, denetim ve saha çekirdeği çalışıyor. Ajanın eskizden model
-> çizmesi ve tesisat üretmesi henüz yok; [yol haritasında](docs/YOL_HARITASI.md). Gerçek ruhsat
-> başvurusunda kullanmayın. BIMTR resmî bir kurumun ürünü değildir.
+> **Durum: 0.1, erken geliştirme.** Süreç, denetim ve saha çekirdeği çalışıyor. Masaüstü paneli, ajanın eskizden
+> model çizmesi ve tesisat üretmesi henüz yok; [yol haritasında](docs/YOL_HARITASI.md). Gerçek ruhsat
+> başvurusunda kullanmayın. Arkitra resmî bir kurumun ürünü değildir.
 
 ## Nasıl çalışır
 
@@ -39,8 +39,8 @@ koordinasyon ve ruhsat projesi.
 Python 3.11 veya üstü gerekir.
 
 ```sh
-git clone https://github.com/hgbulut/bimtr
-cd bimtr
+git clone https://github.com/hgbulut/arkitra
+cd arkitra
 pip install -e .
 python ornekler/uctan_uca.py
 ```
@@ -50,28 +50,28 @@ Son komut, kurgusal bir projeyi eskizden ruhsata ve bir saha revizyonuna kadar y
 ## Kullanım
 
 ```sh
-bimtr kur "Örnek Konut" --kisi "Ad Soyad"
-bimtr kisi-ekle "Ad Soyad" --rol mimar
-bimtr teslim eskiz eskiz eskiz.pdf --kisi "Ad Soyad"
-bimtr sirada
-bimtr durum
+arkitra kur "Örnek Konut" --kisi "Ad Soyad"
+arkitra kisi-ekle "Ad Soyad" --rol mimar
+arkitra teslim eskiz eskiz eskiz.pdf --kisi "Ad Soyad"
+arkitra sirada
+arkitra durum
 ```
 
-`kisi-ekle`, `onayla`, `iade` ve `saha-kapat` kişiden uçbirimde yazılı teyit ister. Bütün komutlar: `bimtr --help`.
+`kisi-ekle`, `onayla`, `iade` ve `saha-kapat` kişiden uçbirimde yazılı teyit ister. Bütün komutlar: `arkitra --help`.
 
 Yalnız IFC denetimi için proje kurmak gerekmez:
 
 ```sh
-bimtr ifc-denetle model.ifc
-bimtr kural IfcWall
+arkitra ifc-denetle model.ifc
+arkitra kural IfcWall
 ```
 
 ### Ajan bağlama
 
-BIMTR, [MCP](https://modelcontextprotocol.io) destekleyen her ajanla çalışır. Claude Code için:
+Arkitra, [MCP](https://modelcontextprotocol.io) destekleyen her ajanla çalışır. Claude Code için:
 
 ```sh
-claude mcp add bimtr -- bimtr --proje /proje/klasoru sunucu --ajan tasarim-ajani
+claude mcp add arkitra -- arkitra --proje /proje/klasoru sunucu --ajan tasarim-ajani
 ```
 
 Kontrol eden ajanı ayrı bir bağlantıda başka bir adla (`--ajan kontrol-ajani`) başlatın.
@@ -86,7 +86,7 @@ Projelerinin Dijital Olarak Hazırlanması Hakkında Yönetmelik* eklerinden 19 
 - Satırlar yapay zekâ ile sayfa görüntülerinden okundu; **henüz bir mimar veya mühendis tarafından onaylanmadı.**
 - Paket dışındaki sınıflar raporda "denetlenmeyen" olarak listelenir.
 - Sıfır hata, modelin yönetmeliğe uygun olduğu anlamına gelmez.
-- Aşamalar ve onay rolleri BIMTR'nin tasarım kararıdır, yönetmelik hükmü değildir.
+- Aşamalar ve onay rolleri Arkitra'nın tasarım kararıdır, yönetmelik hükmü değildir.
 - Onay kaydı elektronik imza değildir ve bilgisayarı tam yetkiyle kullanan birine karşı koruma sağlamaz.
 
 ## Katkı
@@ -94,4 +94,4 @@ Projelerinin Dijital Olarak Hazırlanması Hakkında Yönetmelik* eklerinden 19 
 En değerli katkı, kural satırlarının mimar ve mühendislerce kaynağıyla karşılaştırılmasıdır.
 Nasıl yapılacağı [CONTRIBUTING.md](CONTRIBUTING.md) içinde. Tasarım kararları: [docs/MIMARI.md](docs/MIMARI.md).
 
-BIMTR, [HGK Studio](https://hgkstudio.com.tr) bünyesinde geliştiriliyor. Lisans: [Apache-2.0](LICENSE).
+Arkitra, [HGK Studio](https://hgkstudio.com.tr) bünyesinde geliştiriliyor. Lisans: [Apache-2.0](LICENSE).

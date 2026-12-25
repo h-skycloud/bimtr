@@ -1,4 +1,4 @@
-"""`bimtr` komutu. Kişi onayı gerektiren işlemler yalnız buradan yapılır."""
+"""`arkitra` komutu. Kişi onayı gerektiren işlemler yalnız buradan yapılır."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Any
 
 from . import __version__
 from .denetim import ifc_denetle
-from .hatalar import BimtrHatasi
+from .hatalar import ArkitraHatasi
 from .kayit import Aktor
 from .kurallar import kural_deposu, veri_oku
 from .proje import SAHA_TURLERI, Proje
@@ -31,16 +31,16 @@ def kisiye_sor(aciklama: str, beklenen: str) -> None:
     e-imza değildir; uçbirimi tam yetkiyle kullanan birini durduramaz.
     """
     if not sys.stdin.isatty():
-        raise BimtrHatasi("Bu işlem bir kişinin uçbirimde teyit etmesini gerektirir; betikten çalıştırılamaz.")
+        raise ArkitraHatasi("Bu işlem bir kişinin uçbirimde teyit etmesini gerektirir; betikten çalıştırılamaz.")
     if input(f"{aciklama}\nTeyit için '{beklenen}' yazın: ").strip() != beklenen:
-        raise BimtrHatasi("Teyit eşleşmedi, işlem yapılmadı.")
+        raise ArkitraHatasi("Teyit eşleşmedi, işlem yapılmadı.")
 
 
 def ayristirici() -> argparse.ArgumentParser:
     surec = veri_oku("surec.json")
     asamalar = [a["kimlik"] for a in surec["asamalar"]]
-    ana = argparse.ArgumentParser(prog="bimtr", description="Mimar ve mühendis denetiminde BIM süreç yöneticisi.")
-    ana.add_argument("--version", action="version", version=f"bimtr {__version__}")
+    ana = argparse.ArgumentParser(prog="arkitra", description="Mimar ve mühendis denetiminde BIM süreç yöneticisi.")
+    ana.add_argument("--version", action="version", version=f"arkitra {__version__}")
     ana.add_argument("--proje", default=".", help="proje klasörü (varsayılan: bulunulan klasör)")
     ana.add_argument("--json", action="store_true", help="sonucu JSON olarak yaz")
     alt = ana.add_subparsers(dest="komut", required=True, metavar="KOMUT")
@@ -216,6 +216,6 @@ def main(argv: list[str] | None = None) -> int:
             akis.reconfigure(encoding="utf-8")
     try:
         return calistir(ayristirici().parse_args(argv))
-    except BimtrHatasi as hata:
+    except ArkitraHatasi as hata:
         print(f"Hata: {hata}", file=sys.stderr)
         return 1

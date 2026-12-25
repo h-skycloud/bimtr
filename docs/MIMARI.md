@@ -9,9 +9,9 @@
 | `kurallar.py` | Kaynaklı kural paketlerini okuma ve arama |
 | `denetim.py` | IFC modelini kural paketine göre denetleme |
 | `mcp_sunucu.py` | Ajanların kullandığı araçlar |
-| `cli.py` | Kişilerin kullandığı `bimtr` komutu |
+| `cli.py` | Kişilerin kullandığı `arkitra` komutu |
 
-Proje verisi, proje klasöründeki `.bimtr/` altında durur: `olaylar.jsonl` ve denetim raporları.
+Proje verisi, proje klasöründeki `.arkitra/` altında durur: `olaylar.jsonl` ve denetim raporları.
 Sunucu veya veritabanı gerekmez.
 
 ## Kararlar
@@ -29,10 +29,10 @@ denetim aracı değil müellif söyler. Gerekçe kayda geçer.
 ayrımının ajanın beyanına dayanmasını önler.
 
 **Çizim uygulaması değildir.** Model; Revit, Archicad, IngeTrazo ya da bir ajan tarafından üretilebilir.
-BIMTR ortak dil olarak IFC kullanır.
+Arkitra ortak dil olarak IFC kullanır.
 
 ## Güvenlik sınırı
 
-BIMTR, işbirliği yapan tarafların hatasını ve kural atlamasını önler. Bilgisayarda tam yetkisi olan bir kişi
+Arkitra, işbirliği yapan tarafların hatasını ve kural atlamasını önler. Bilgisayarda tam yetkisi olan bir kişi
 ya da kısıtsız uçbirim erişimi olan bir ajan kaydı baştan üretebilir. Ajanlara yalnız MCP bağlantısı verin;
 hukuken bağlayıcı onay için nitelikli elektronik imza ve idarenin istediği süreç gerekir.

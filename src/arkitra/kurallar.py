@@ -7,7 +7,7 @@ from functools import lru_cache
 from importlib.resources import files
 from typing import Any
 
-from .hatalar import BimtrHatasi
+from .hatalar import ArkitraHatasi
 from .kayit import ozet
 
 _SADE = str.maketrans("çğıöşüâîû", "cgiosuaiu")
@@ -19,7 +19,7 @@ def sadelestir(metin: str) -> str:
 
 
 def veri_oku(ad: str) -> dict[str, Any]:
-    return json.loads(files("bimtr").joinpath("veri", ad).read_text(encoding="utf-8"))
+    return json.loads(files("arkitra").joinpath("veri", ad).read_text(encoding="utf-8"))
 
 
 class KuralDeposu:
@@ -71,7 +71,7 @@ class KuralDeposu:
         """Bir IFC sınıfının bütün gereksinimleri, kaynağıyla."""
         eslesme = {s.casefold(): s for s in self._tablo}.get(ifc.strip().casefold())
         if eslesme is None:
-            raise BimtrHatasi(
+            raise ArkitraHatasi(
                 f"{ifc} kural paketinde yok. Bu, gereksinim bulunmadığı anlamına gelmez; "
                 f"paket şimdilik şu sınıfları kapsıyor: {', '.join(self.siniflar)}"
             )
@@ -100,7 +100,7 @@ class KuralDeposu:
         """Sınıf adı, Türkçe ad, kategori kodu veya özellik adında arar."""
         aranan = sadelestir(metin.strip())
         if not aranan:
-            raise BimtrHatasi("Aranacak metin boş.")
+            raise ArkitraHatasi("Aranacak metin boş.")
         sonuclar = []
         for ifc in self.siniflar:
             bilgi = self.sinif(ifc)

@@ -1,7 +1,7 @@
 """Eskizden ruhsata ve saha revizyonuna kadar kurgusal bir proje.
 
 Kişiler, dosyalar ve değerler kurgusaldır. Onaylar burada yalnız akışı göstermek
-için kütüphane üzerinden verilir; gerçek projede `bimtr onayla` kişiden teyit ister.
+için kütüphane üzerinden verilir; gerçek projede `arkitra onayla` kişiden teyit ister.
 """
 
 from __future__ import annotations
@@ -12,10 +12,10 @@ from pathlib import Path
 
 from ornek_model import ornek_model
 
-from bimtr.cli import _durum_metni
-from bimtr.hatalar import BimtrHatasi
-from bimtr.kayit import Aktor
-from bimtr.proje import Proje
+from arkitra.cli import _durum_metni
+from arkitra.hatalar import ArkitraHatasi
+from arkitra.kayit import Aktor
+from arkitra.proje import Proje
 
 TASARIM = Aktor("ajan", "tasarim-ajani")
 KONTROL = Aktor("ajan", "kontrol-ajani")
@@ -65,7 +65,7 @@ def calistir(dizin: Path) -> Proje:
     print(f"\nSaha kaydı #{saha['no']} -> {saha['eleman']['sinif']} '{saha['eleman']['ad']}'")
     try:
         proje.saha_kapat(saha["no"], "Tamam", mimar)
-    except BimtrHatasi as hata:
+    except ArkitraHatasi as hata:
         print(f"Kapatma reddedildi: {hata}")
 
     asamayi_hazirla(proje, "ruhsat", surum=2)
@@ -78,7 +78,7 @@ def calistir(dizin: Path) -> Proje:
 
 
 def ornek_kapi(proje: Proje) -> str:
-    from bimtr.denetim import ifc_ac
+    from arkitra.denetim import ifc_ac
 
     model = proje.durum().teslimler["ruhsat"]["model"]["dosya"]
     return ifc_ac(proje.dizin / model).by_type("IfcDoor")[0].GlobalId

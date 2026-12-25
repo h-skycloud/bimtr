@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from .hatalar import BimtrHatasi
+from .hatalar import ArkitraHatasi
 
 AKTOR_TURLERI = ("insan", "ajan", "sistem")
 KILIT_BEKLEME_SN = 10.0
@@ -35,9 +35,9 @@ class Aktor:
 
     def __post_init__(self) -> None:
         if self.tur not in AKTOR_TURLERI:
-            raise BimtrHatasi(f"Bilinmeyen aktör türü: {self.tur}")
+            raise ArkitraHatasi(f"Bilinmeyen aktör türü: {self.tur}")
         if not self.ad.strip():
-            raise BimtrHatasi("Aktör adı boş olamaz.")
+            raise ArkitraHatasi("Aktör adı boş olamaz.")
 
     @property
     def anahtar(self) -> str:
@@ -67,7 +67,7 @@ class Kayit:
             olaylar = self._oku()
             sorunlar = self.sorunlar(olaylar)
             if sorunlar:
-                raise BimtrHatasi("Olay kaydı bozuk, yazılmadı: " + sorunlar[0])
+                raise ArkitraHatasi("Olay kaydı bozuk, yazılmadı: " + sorunlar[0])
             olay: dict[str, Any] = {
                 "sira": len(olaylar) + 1,
                 "zaman": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -97,7 +97,7 @@ class Kayit:
             try:
                 olaylar.append(json.loads(satir))
             except json.JSONDecodeError as hata:
-                raise BimtrHatasi(f"Olay kaydının {no}. satırı okunamıyor: {hata}") from hata
+                raise ArkitraHatasi(f"Olay kaydının {no}. satırı okunamıyor: {hata}") from hata
         return olaylar
 
     @staticmethod
@@ -123,7 +123,7 @@ class Kayit:
             son = time.monotonic() + KILIT_BEKLEME_SN
             while not _kilitle(dosya):
                 if time.monotonic() > son:
-                    raise BimtrHatasi("Olay kaydı başka bir süreç tarafından kullanılıyor.")
+                    raise ArkitraHatasi("Olay kaydı başka bir süreç tarafından kullanılıyor.")
                 time.sleep(0.02)
             try:
                 yield

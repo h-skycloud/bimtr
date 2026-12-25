@@ -2,9 +2,9 @@
 
 ## Kural satırı incelemek
 
-Kural paketleri `src/bimtr/veri/` altındadır. Mimar veya mühendisseniz bir sınıfı şöyle inceleyebilirsiniz:
+Kural paketleri `src/arkitra/veri/` altındadır. Mimar veya mühendisseniz bir sınıfı şöyle inceleyebilirsiniz:
 
-1. `bimtr kural IfcWall` ile satırları ve sayfa numaralarını görün.
+1. `arkitra kural IfcWall` ile satırları ve sayfa numaralarını görün.
 2. Resmî Gazete'deki ekte aynı tabloyu açıp satırları karşılaştırın.
 3. Bulduğunuzu bir issue olarak yazın: sınıf, tablo, sayfa, kaynakta yazan ve pakette yazan.
 

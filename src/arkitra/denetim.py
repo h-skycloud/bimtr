@@ -20,7 +20,7 @@ from typing import Any
 import ifcopenshell
 import ifcopenshell.util.element as eleman_araci
 
-from .hatalar import BimtrHatasi
+from .hatalar import ArkitraHatasi
 from .kurallar import KuralDeposu, kural_deposu, oge_adi
 
 GUID_SINIRI = 20
@@ -37,11 +37,11 @@ def dosya_ozeti(yol: Path) -> str:
 
 def ifc_ac(yol: Path) -> ifcopenshell.file:
     if yol.suffix.casefold() != ".ifc":
-        raise BimtrHatasi(f"IFC dosyası bekleniyordu: {yol.name}")
+        raise ArkitraHatasi(f"IFC dosyası bekleniyordu: {yol.name}")
     try:
         return ifcopenshell.open(str(yol))
     except Exception as hata:  # ifcopenshell sürüme göre farklı hata türleri veriyor
-        raise BimtrHatasi(f"{yol.name} IFC olarak açılamadı: {hata}") from hata
+        raise ArkitraHatasi(f"{yol.name} IFC olarak açılamadı: {hata}") from hata
 
 
 def ifc_denetle(yol: Path, kurallar: KuralDeposu | None = None) -> dict[str, Any]:
@@ -89,7 +89,7 @@ def ifc_denetle(yol: Path, kurallar: KuralDeposu | None = None) -> dict[str, Any
     )
     sayim = Counter(b["seviye"] for b in bulgular)
     return {
-        "sema": "bimtr-denetim/1",
+        "sema": "arkitra-denetim/1",
         "dosya": yol.name,
         "sha256": dosya_ozeti(yol),
         "ifc_semasi": model.schema,

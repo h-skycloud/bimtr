@@ -6,8 +6,8 @@ from conftest import AJAN, IKINCI, MIMAR
 from ornek_model import ornek_model
 from uctan_uca import calistir
 
-from bimtr.hatalar import BimtrHatasi
-from bimtr.kayit import Aktor
+from arkitra.hatalar import ArkitraHatasi
+from arkitra.kayit import Aktor
 
 
 def test_ajan_onay_iade_ve_kisi_ekleme_yapamaz(on_projede):
@@ -17,34 +17,34 @@ def test_ajan_onay_iade_ve_kisi_ekleme_yapamaz(on_projede):
         lambda: on_projede.iade_et("on_proje", "mimar", "x", AJAN),
         lambda: on_projede.kisi_ekle("Sahte Mimar", ["mimar"], AJAN),
     ):
-        with pytest.raises(BimtrHatasi, match="ajanlar onay veremez"):
+        with pytest.raises(ArkitraHatasi, match="ajanlar onay veremez"):
             islem()
 
 
 def test_kayitli_kisinin_adini_kullanan_ajan_da_onaylayamaz(on_projede):
     on_projede.kontrol_et("on_proje", "uygun", "bakıldı", IKINCI)
-    with pytest.raises(BimtrHatasi, match="yalnız bir kişi"):
+    with pytest.raises(ArkitraHatasi, match="yalnız bir kişi"):
         on_projede.onayla("on_proje", "mimar", Aktor("ajan", MIMAR.ad))
 
 
 def test_hazirlayan_kendi_isini_kontrol_edemez(on_projede):
-    with pytest.raises(BimtrHatasi, match="başka biri"):
+    with pytest.raises(ArkitraHatasi, match="başka biri"):
         on_projede.kontrol_et("on_proje", "uygun", "ben baktım", Aktor("ajan", "  TASARIM-ajani "))
 
 
 def test_kontrolsuz_ve_sorunlu_asama_onaylanmaz(on_projede):
-    with pytest.raises(BimtrHatasi, match="Bağımsız kontrol yapılmamış"):
+    with pytest.raises(ArkitraHatasi, match="Bağımsız kontrol yapılmamış"):
         on_projede.onayla("on_proje", "mimar", MIMAR)
     on_projede.kontrol_et("on_proje", "sorunlu", "kapı yok", IKINCI)
-    with pytest.raises(BimtrHatasi, match="kapı yok"):
+    with pytest.raises(ArkitraHatasi, match="kapı yok"):
         on_projede.onayla("on_proje", "mimar", MIMAR)
 
 
 def test_kayitsiz_kisi_ve_yanlis_rol_reddedilir(on_projede):
     on_projede.kontrol_et("on_proje", "uygun", "bakıldı", IKINCI)
-    with pytest.raises(BimtrHatasi, match="kayıtlı değil"):
+    with pytest.raises(ArkitraHatasi, match="kayıtlı değil"):
         on_projede.onayla("on_proje", "mimar", Aktor("insan", "Yabancı"))
-    with pytest.raises(BimtrHatasi, match="rolüyle kayıtlı değil"):
+    with pytest.raises(ArkitraHatasi, match="rolüyle kayıtlı değil"):
         on_projede.onayla("on_proje", "insaat_muhendisi", MIMAR)
 
 
@@ -77,7 +77,7 @@ def test_hatali_model_gerekcesiz_onaylanmaz(on_projede):
     assert "denetlenmemiş" in " ".join(on_projede.durum().engeller("on_proje"))
     assert on_projede.denetle("on_proje", AJAN)["ozet"]["hata"] == 1
     on_projede.kontrol_et("on_proje", "uygun", "bakıldı", IKINCI)
-    with pytest.raises(BimtrHatasi, match="gerekçe"):
+    with pytest.raises(ArkitraHatasi, match="gerekçe"):
         on_projede.onayla("on_proje", "mimar", MIMAR)
     on_projede.onayla("on_proje", "mimar", MIMAR, "Etiket ön projede aranmıyor.")
     assert on_projede.durum().onayli("on_proje")
@@ -89,29 +89,29 @@ def test_iade_yeni_teslime_kadar_engeller(proje):
     proje.teslim_et("eskiz", "eskiz", "e.txt", AJAN)
     proje.kontrol_et("eskiz", "uygun", "bakıldı", IKINCI)
     proje.iade_et("eskiz", "mimar", "giriş yönü yanlış", MIMAR)
-    with pytest.raises(BimtrHatasi, match="giriş yönü yanlış"):
+    with pytest.raises(ArkitraHatasi, match="giriş yönü yanlış"):
         proje.onayla("eskiz", "mimar", MIMAR)
     yol.write_text("2", encoding="utf-8")
     proje.teslim_et("eskiz", "eskiz", "e.txt", AJAN)
     assert not any("iade" in e for e in proje.durum().engeller("eskiz"))
 
 
-@pytest.mark.parametrize("dosya", ["../disarida.txt", ".bimtr/olaylar.jsonl", "yok.txt"])
+@pytest.mark.parametrize("dosya", ["../disarida.txt", ".arkitra/olaylar.jsonl", "yok.txt"])
 def test_proje_disindaki_dosya_teslim_edilemez(proje, dosya):
     (proje.dizin.parent / "disarida.txt").write_text("gizli", encoding="utf-8")
-    with pytest.raises(BimtrHatasi):
+    with pytest.raises(ArkitraHatasi):
         proje.teslim_et("eskiz", "eskiz", dosya, AJAN)
 
 
 def test_saha_kaydi_modeldeki_elemana_baglanir(on_projede):
-    from bimtr.denetim import ifc_ac
+    from arkitra.denetim import ifc_ac
 
     guid = ifc_ac(on_projede.dizin / "model.ifc").by_type("IfcDoor")[0].GlobalId
     kayit = on_projede.saha_ac("soru", "Kapı yönü?", "", AJAN, guid)
     assert kayit["eleman"]["sinif"] == "IfcDoor" and kayit["ruhsat_onayli"] is False
-    with pytest.raises(BimtrHatasi, match="modelinde yok"):
+    with pytest.raises(ArkitraHatasi, match="modelinde yok"):
         on_projede.saha_ac("soru", "?", "", AJAN, "0" * 22)
-    with pytest.raises(BimtrHatasi, match="Ofis yanıtı olmayan"):
+    with pytest.raises(ArkitraHatasi, match="Ofis yanıtı olmayan"):
         on_projede.saha_kapat(1, "", MIMAR)
 
 
@@ -127,7 +127,7 @@ def test_oynanmis_kayittan_durum_hesaplanmaz(proje):
     olay = json.loads(satirlar[1])
     olay["veri"]["roller"] = ["mimar", "insaat_muhendisi"]
     proje.kayit.yol.write_text("\n".join([satirlar[0], json.dumps(olay)]) + "\n", encoding="utf-8")
-    with pytest.raises(BimtrHatasi, match="değiştirilmiş"):
+    with pytest.raises(ArkitraHatasi, match="değiştirilmiş"):
         proje.durum()
 
 

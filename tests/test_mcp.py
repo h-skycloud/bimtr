@@ -6,9 +6,9 @@ from conftest import IKINCI, MIMAR
 from mcp import Client, StdioServerParameters
 from ornek_model import ornek_model
 
-from bimtr.kurallar import veri_oku
-from bimtr.mcp_sunucu import Asama, sunucu_kur
-from bimtr.proje import Proje
+from arkitra.kurallar import veri_oku
+from arkitra.mcp_sunucu import Asama, sunucu_kur
+from arkitra.proje import Proje
 
 
 def cagir(hedef, *cagrilar):
@@ -61,7 +61,7 @@ def test_stdio_uzerinden_gercek_surecle_calisir(on_projede: Proje):
     ornek_model().write(str(on_projede.dizin / "yeni.ifc"))
     hedef = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "bimtr", "--proje", str(on_projede.dizin), "sunucu", "--ajan", "uzak-ajan"],
+        args=["-m", "arkitra", "--proje", str(on_projede.dizin), "sunucu", "--ajan", "uzak-ajan"],
     )
     isler, kural, teslim, denetim = cagir(
         hedef,

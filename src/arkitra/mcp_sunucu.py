@@ -17,12 +17,12 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import __version__
-from .hatalar import BimtrHatasi
+from .hatalar import ArkitraHatasi
 from .kayit import Aktor
 from .kurallar import kural_deposu
 from .proje import Proje
 
-YONERGE = """BIMTR, bir yapı projesinin eskizden ruhsata ve şantiyeye kadar sürecini yönetir.
+YONERGE = """Arkitra, bir yapı projesinin eskizden ruhsata ve şantiyeye kadar sürecini yönetir.
 Önce siradaki_isler aracını çağır ve yalnız orada açık görünen işler üzerinde çalış.
 Modeli değiştirdikten sonra teslim_kaydet, ardından model_denetle çağır.
 Kendi hazırladığın aşamayı kontrol edemezsin. Onayı yalnız mimar veya mühendis verir;
@@ -45,7 +45,7 @@ def _acik_hata(islev: Callable[..., Any]) -> Callable[..., Any]:
     def sarili(*args: Any, **kwargs: Any) -> Any:
         try:
             return islev(*args, **kwargs)
-        except BimtrHatasi as hata:
+        except ArkitraHatasi as hata:
             raise ToolError(str(hata)) from hata
 
     return sarili
@@ -54,7 +54,7 @@ def _acik_hata(islev: Callable[..., Any]) -> Callable[..., Any]:
 def sunucu_kur(dizin: Path | str, ajan: str) -> MCPServer:
     proje = Proje(dizin)
     aktor = Aktor("ajan", ajan)
-    sunucu = MCPServer("bimtr", version=__version__, instructions=YONERGE, log_level="WARNING")
+    sunucu = MCPServer("arkitra", version=__version__, instructions=YONERGE, log_level="WARNING")
 
     def arac(ipucu: ToolAnnotations) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         return lambda islev: sunucu.tool(annotations=ipucu)(_acik_hata(islev))
